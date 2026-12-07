@@ -60,7 +60,15 @@ uv sync --extra dev
 .venv/bin/python -m pytest -q tests
 ```
 
-Observed on 2026-10-25: `26 passed`. `uv.lock` pins the dependencies. The tests run against the frozen snapshot in `data/`, with no network.
+`uv.lock` pins the dependencies. Tests run against the frozen snapshot in `data/` without network access.
+
+Reproduce the research tables from the committed model outputs before refreshing the live dashboard:
+
+```bash
+.venv/bin/python -m spine.writeup_tables
+```
+
+In the March 2020 replay at 86% liquidation LTV, the fitted borrower response plus capacity scenario reports $9.2M of modeled end-of-path loss and $158.4M of peak exposure. The backstop scenario reports $13.1M realized and zero left unserved. See the [dated study](WRITEUP.md) for the assumptions and exact metric definitions.
 
 Rebuild the dashboard data. The positions files are not committed, so run `fetch_positions` first on a fresh clone. These commands overwrite files in `data/`.
 
