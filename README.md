@@ -26,7 +26,7 @@ The headline: on a March 2020 path, losses depend on how much capital liquidator
 - **Stress replay.** 5,562 saved backtest runs over seven crash windows at 5-minute resolution. Source: `data/backtest.json` and `data/prices/index.json`.
 - **Replay book.** The replay ran on the cbBTC/USDC market's loan book as of 2026-09-19, the date of `WRITEUP.md` (`latest_book` in `data/backtest.json`). All percentages of supply below are of that book's $1.58B of USDC supplied. The Book figures above are a different, later snapshot (2026-09-23, all nine markets).
 - **March 2020 at today's 86% LLTV, loss by end of path.** $9.2M (0.6% of supply) realized, because BTC bounced and the queue was served above water on the way back up. Source: `WRITEUP.md`.
-- **March 2020 at today's 86% LLTV, supply left unserved at the trough.** $158.4M (10.0% of supply) sat underwater with no liquidator able to act at the lowest print. This is a separate measure, taken at a different moment. A 77% LLTV leaves 8.4% unserved. Tripled liquidator capital leaves 6.2%. Source: `WRITEUP.md`.
+- **March 2020 trough exposure at 86% LLTV.** At the lowest oracle print, the replay records $158.4M (10.0% of supply) in cumulative realized loss plus shortfall on positions still open. A 77% LLTV reduces this measure to 8.4%. Tripling the rolling liquidator capital cap reduces it to 6.2%. Source: `data/backtest.json`, reproduced by `spine.writeup_tables`.
 - **March 2020 with a Coinbase backstop liquidator.** $0 left unserved and $13.1M (0.8%) realized loss. Source: `WRITEUP.md`.
 
 Recommended parameters, from [WRITEUP.md](WRITEUP.md):
@@ -68,7 +68,9 @@ Reproduce the research tables from the committed model outputs before refreshing
 .venv/bin/python -m spine.writeup_tables
 ```
 
-In the March 2020 replay at 86% liquidation LTV, the fitted borrower response plus capacity scenario reports $9.2M of modeled end-of-path loss and $158.4M of peak exposure. The backstop scenario reports $13.1M realized and zero left unserved. See the [dated study](WRITEUP.md) for the assumptions and exact metric definitions.
+In the baseline March 2020 replay at 86% liquidation LTV, the fitted borrower response plus capacity scenario reports $9.2M of modeled end-of-path loss and $158.4M of exposure at the lowest oracle print. The backstop realizes $13.1M by the end of the replay. The saved outputs include cumulative loss at the end of the path and combined exposure at the trough. The positive part of trough exposure minus final realized loss is a lower bound on the shortfall still open at the trough.
+
+Across the 27 saved 86% replay scenarios with 0, 5, or 15 minutes of oracle lag and different executable DEX and CEX depth multipliers, realized loss ranges from $5.3M to $15.6M and trough exposure ranges from $130.3M to $183.0M. The rolling capital cap stays fixed at $101.1M in that sweep. See the [dated study](WRITEUP.md) for the model assumptions.
 
 Rebuild the dashboard data. The positions files are not committed, so run `fetch_positions` first on a fresh clone. These commands overwrite files in `data/`.
 
