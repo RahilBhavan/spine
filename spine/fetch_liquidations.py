@@ -6,7 +6,7 @@ from spine.api import graphql, MARKETS, CHAIN, load, save
 
 Q = '''query($w:MarketTransactionFilters){
   marketTransactions(first:1000, where:$w){
-    pageInfo{countTotal} items{ txHash timestamp blockNumber user{address}
+    pageInfo{countTotal} items{ txHash logIndex timestamp blockNumber user{address}
       data{ ... on MarketTransactionLiquidationData { liquidator repaidAssets seizedAssets badDebtAssets } } } } }'''
 
 
@@ -18,13 +18,15 @@ def page(where):
 
 def row(it):
     d = it['data']
-    return dict(ts=it['timestamp'], block=it['blockNumber'], tx=it['txHash'], borrower=it['user']['address'],
+    return dict(ts=it['timestamp'], block=it['blockNumber'], tx=it['txHash'], log=it['logIndex'], borrower=it['user']['address'],
                 liquidator=d['liquidator'], repaid_assets=str(d['repaidAssets']), seized_assets=str(d['seizedAssets']),
                 bad_debt_assets=str(d['badDebtAssets']))
 
 
 def key(r):
-    return r['tx'], r['borrower'].lower()
+    # One transaction can liquidate the same borrower twice (cbETH, block 66174044), so the
+    # event's log index, not the borrower, tells two rows apart.
+    return r['tx'], r['log']
 
 
 def fetch(mid, since=0):
@@ -44,6 +46,8 @@ def fetch(mid, since=0):
 def fetch_market(name):
     m = MARKETS[name]
     old = (load('liquidations_%s' % name) or {'items': []})['items']
+    if any('log' not in r for r in old):  # saved before rows carried a log index: re-fetch the market once
+        old = []
     merged = {key(r): r for r in old}
     since = max((r['ts'] for r in old), default=1) - 86400
     merged.update(fetch(m['id'], since))
