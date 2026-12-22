@@ -70,8 +70,18 @@ def snapshot(path):
     if _snapshot.get(path, (None,))[0] != mtime:
         with open(path, 'rb') as f:
             raw = f.read()
-        _snapshot[path] = (mtime, json.loads(raw), '"%s"' % hashlib.sha256(raw).hexdigest()[:16])
+        try:
+            _snapshot[path] = (mtime, json.loads(raw), '"%s"' % hashlib.sha256(raw).hexdigest()[:16])
+        except ValueError:  # caught mid-write: keep serving the last good snapshot and try again next time
+            if path not in _snapshot:
+                raise
     return _snapshot[path][1:]
+
+
+def etag_matches(header, etag):
+    """If-None-Match: '*', or any listed tag, compared weakly (a W/ prefix is ignored)."""
+    tags = [t.strip() for t in (header or '').split(',')]
+    return '*' in tags or etag in [t[2:] if t.startswith('W/') else t for t in tags]
 
 
 def handler(path):
@@ -79,7 +89,7 @@ def handler(path):
         def do_GET(self):
             summary, etag = snapshot(path)
             status, body = route(self.path, summary)
-            if status == 200 and self.headers.get('If-None-Match') == etag:
+            if status == 200 and etag_matches(self.headers.get('If-None-Match'), etag):
                 self.send_response(304)
                 self.send_header('ETag', etag)
                 self.end_headers()

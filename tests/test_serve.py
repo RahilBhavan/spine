@@ -78,6 +78,8 @@ def test_http_round_trip_and_cache(summary, base):
     assert 'max-age' in headers['Cache-Control']
     assert json.loads(raw) == json.loads(json.dumps(route('/v1/markets', summary)[1]))
     assert get(base + '/v1/markets', {'If-None-Match': headers['ETag']})[0] == 304
+    for tag in ('*', 'W/' + headers['ETag'], '"stale", ' + headers['ETag']):
+        assert get(base + '/v1/markets', {'If-None-Match': tag})[0] == 304, tag
     assert get(base + '/v1/markets', {'If-None-Match': '"stale"'})[0] == 200
     status, _, raw = get(base + '/v1/markets/cbBTC/capacity')
     assert status == 200 and json.loads(raw)['data']['name'] == 'cbBTC'
@@ -97,6 +99,11 @@ def test_new_snapshot_is_served_without_restart(summary, tmp_path):
         p.write_text(json.dumps(dict(summary, generated_at='2030-01-01T00:00:00+00:00')))
         _, h2, raw = get(url)
         assert json.loads(raw)['snapshot_time'] == '2030-01-01T00:00:00+00:00' and h2['ETag'] != h1['ETag']
+        p.write_text('{')  # a refresh caught mid-write: the last good snapshot is still served
+        status, h3, raw = get(url)
+        assert status == 200 and h3['ETag'] == h2['ETag']
+        p.write_text(json.dumps(summary))
+        assert json.loads(get(url)[2])['snapshot_time'] == summary['generated_at']
     finally:
         s.shutdown()
         s.server_close()

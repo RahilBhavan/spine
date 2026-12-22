@@ -47,8 +47,10 @@ def save(name, obj, **kw):
     """JSON under data/, creating directories. kw goes to json.dump (indent, separators)."""
     p = data_path(name)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, 'w') as f:
+    tmp = '%s.%d.tmp' % (p, os.getpid())  # then swap it in, so a reader never sees half a file
+    with open(tmp, 'w') as f:
         json.dump(obj, f, **kw)
+    os.replace(tmp, p)
 
 
 def day_ts(d):
