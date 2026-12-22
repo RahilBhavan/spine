@@ -10,7 +10,7 @@ Responses carry an ETag of the snapshot and Cache-Control; If-None-Match returns
 
 Run: .venv/bin/python -m spine.serve [--port 8001]
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from spine.api import MARKETS, data_path
@@ -79,9 +79,9 @@ def snapshot(path):
 
 
 def etag_matches(header, etag):
-    """If-None-Match: '*', or any listed tag, compared weakly (a W/ prefix is ignored)."""
-    tags = [t.strip() for t in (header or '').split(',')]
-    return '*' in tags or etag in [t[2:] if t.startswith('W/') else t for t in tags]
+    """If-None-Match: '*' alone, or any listed tag, compared weakly (a W/ prefix is ignored). Tags may contain commas."""
+    header = (header or '').strip()
+    return header == '*' or etag in re.findall(r'"[^"]*"', header)
 
 
 def handler(path):

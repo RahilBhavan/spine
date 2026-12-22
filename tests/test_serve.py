@@ -80,7 +80,8 @@ def test_http_round_trip_and_cache(summary, base):
     assert get(base + '/v1/markets', {'If-None-Match': headers['ETag']})[0] == 304
     for tag in ('*', 'W/' + headers['ETag'], '"stale", ' + headers['ETag']):
         assert get(base + '/v1/markets', {'If-None-Match': tag})[0] == 304, tag
-    assert get(base + '/v1/markets', {'If-None-Match': '"stale"'})[0] == 200
+    for tag in ('"stale"', '"a,*,b"', '"a", *'):  # a comma or * inside a quoted tag is part of that tag
+        assert get(base + '/v1/markets', {'If-None-Match': tag})[0] == 200, tag
     status, _, raw = get(base + '/v1/markets/cbBTC/capacity')
     assert status == 200 and json.loads(raw)['data']['name'] == 'cbBTC'
     status, headers, raw = get(base + '/v1/markets/NOPE/capacity')
