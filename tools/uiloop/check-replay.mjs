@@ -33,7 +33,7 @@ try {
     assert.ok((await summary.boundingBox()).y >= (await page.locator('.workspace-toolbar').boundingBox()).y + (await page.locator('.workspace-toolbar').boundingBox()).height - 1);
     if (process.env.UILOOP_ARTIFACTS) await page.screenshot({path:path.join(process.env.UILOOP_ARTIFACTS,width+'-audit.png')});
     await page.selectOption('#selected-market','WETH');
-    await page.waitForFunction(()=>document.querySelector('#replay-breakdown').textContent.includes('Accuracy for WETH'));
+    await page.waitForFunction(()=>document.querySelector('#replay-breakdown').textContent.includes('not been run for WETH'));
     assert.doesNotMatch(await details.innerText(), /June 2026b/);
     assert.deepEqual(errors,[]);
     console.log(width, 'keyboard, repayment split, width, market change passed');

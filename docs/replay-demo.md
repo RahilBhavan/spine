@@ -1,10 +1,10 @@
 # Can a close repayment total hide a bad prediction?
 
-From the project root, serve the local checkout with `python3 -m http.server 8000 --bind 127.0.0.1`. Open `/site/?market=cbBTC` on that server. The comparison works without the chart CDN.
+From the project root, run `.venv/bin/python -m spine.render_writeup` to refresh the methods page, then serve the local checkout with `python3 -m http.server 8000 --bind 127.0.0.1`. Open `/site/?market=cbBTC` on that server. The comparison works without the chart CDN.
 
 1. In Risk overview open **Inspect loss and repayments**. The worst AB path shows liquidation repayments separately from losses on liquidations and the remaining shortfall. The latter two add to the loss headline.
 2. Read June 2026b. The fit predicts $6.43M against $15.36M observed. Wallets that repaid or added collateral early held 26.3% of the debt crossing the threshold with response off. November’s share was 70.5%.
-3. Read November 2025. The total misses by $0.21M even though absolute errors across wallets sum to $13.60M. Switch to WETH. Its own loss breakdown replaces cbBTC and the wallet comparison stays scoped to cbBTC.
+3. Read November 2025. The total misses by $0.21M because two larger errors nearly cancel: $6.69M missed on wallets the model spared and $6.90M overpredicted on the rest. The [frozen-rule table](../WRITEUP.md) gives the full sum of absolute wallet errors, $13.60M. Switch to WETH. Its own loss breakdown replaces cbBTC and the wallet comparison stays scoped to cbBTC.
 
 ## Reproduce from the root
 

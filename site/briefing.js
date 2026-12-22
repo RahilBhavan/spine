@@ -105,12 +105,12 @@ function renderReplayCheck(loss) {
           '<dl class="loss-lines">' + line('Observed', a.observed) + line('Fitted (' + (a.fitted / a.observed).toFixed(3) + '×)', a.fitted) +
           line('Response off', a.off) + '</dl><p>Wallets the model expected to avoid liquidation accounted for ' + money(a.spared) +
           ' in observed repayments. The model overpredicted the rest by ' + money(a.spared + gap) + '.</p>' +
-          '<p>Median modeled warning time was ' + (a.warning / 60).toFixed(1) + ' hours. Wallets that repaid or added collateral before crossing held <strong>' +
-          (100 * a.earlyShare).toFixed(1) + '%</strong> of at-risk opening debt.</p>';
+          '<p>Among wallets that would cross the liquidation threshold with response off, median modeled warning time was ' + (a.warning / 60).toFixed(1) + ' hours. Those that repaid or added collateral early held <strong>' +
+          (100 * a.earlyShare).toFixed(1) + '%</strong> of the group’s opening debt, whatever the size of the action.</p>';
       }
       html += '<p>We count actions before the first modeled crossing or actual liquidation, whichever came first. An action alone does not establish a cure or receipt of a warning.</p>';
     } else html += '<p>Wallet comparison unavailable for this calibration.</p>';
-  } else html += '<p>The wallet comparison covers cbBTC only. Accuracy for ' + market + ' is unknown.</p>';
+  } else html += '<p>The wallet comparison covers cbBTC only. It has not been run for ' + market + '.</p>';
   document.getElementById('replay-breakdown').innerHTML = html +
-    '<p><a href="../data/backtest.json">Simulation runs</a> · <a href="../data/calibration.json">Observed events</a> · <a href="../WRITEUP.md">Methods and limits</a></p>';
+    '<p><a href="../data/backtest.json">Simulation runs</a> · <a href="../data/calibration.json">Observed events</a> · <a href="writeup.html">Methods and limits</a></p>';
 }
