@@ -61,6 +61,36 @@ We model this as a responsive share of borrowers who repay to 74% LTV once they 
 
 Read this honestly: the model is not within 15% across events. Out of sample it is within 15% on two of five (Nov 2025 1.02x, Nov 2025a 1.08x), and it undershoots three by 23%, 48% and 58%. The two worst are small dips (about -10%, $12-15M realized) where the model liquidates about half or less of what happened; Nov 2025 is a dip of the same size and the model matches it, so size alone does not explain the misses. Refitting both parameters on all eight events gives 60% responsive with a one-hour reaction and ratios of 0.57–1.51x, so refitting does not close the gap; it trades undershoot for overshoot. Jan 2026 and Feb 2026 are one sell-off cut at the window boundary, and so are Jun 2026a and b, so the eight events are fewer than eight independent draws. The March 2020 results above use the fit on the first three events; they have not been recomputed under a different fit.
 
+**Which wallets explain the June miss?** Run `.venv/bin/python -m spine.replay_audit Jun2026b` from the project root. Omit the window to compare November. The original five-window check remains `python3 tools/response_check.py`.
+
+Measured offline on 2026-12-21 from the saved cbBTC opening books, liquidation events, BTC candles and oracle cutoffs. Observed amounts are liquidation repayments, excluding voluntary repayments. The fitted and response-off columns are simulations checked against `data/backtest.json`. The fit remains 70% responsive with a 120-minute delay.
+
+| cbBTC window | Observed | Fitted | Response off / debt at first crossing | Liquidated wallets in opening replay | Median minutes in warning zone |
+|---|---:|---:|---:|---:|---:|
+| Jun2026b | $15.360M | $6.433M (0.419×) | $22.163M (1.443×) | 394/394 | 2,780 |
+| Nov2025 | $11.430M | $11.639M (1.018×) | $36.680M (3.209×) | 441/445 | 2,290 |
+
+Opening replay debt exceeded the saved market totals by 0.019% in June and 0.029% in November. November's four absent wallets repaid $718. Among wallets present but never crossing with response off, repayments were $105 in June and $143 in November. Missing wallets explain little of either error. Aggregate agreement cannot verify each balance.
+
+For each opening wallet that would cross 86% with response off, count five-minute bars above 80% and at or below 86% before its first crossing, using the replay's lagged lows. Healthy intervals pause the clock. Debt stays fixed until crossing. All 557 June wallets and 630 of 635 November wallets reached the delay. The other five carried $0.037 combined. These are modeled exposures, with no evidence of when users received warnings.
+
+- **June.** The fit spared 405 wallets carrying $15.730M at entry. They accounted for $9.922M of observed repayments. On the other 152 wallets the fit predicted $6.433M against $5.439M observed. That offset leaves an $8.927M shortfall.
+- **November.** The fit spared 459 wallets carrying $25.041M at entry. They accounted for $6.694M observed. On 171 wallets the fit predicted $11.639M against $4.734M observed. The two errors nearly cancel.
+
+**The difference is in the debt attached to early actions.** In June, 117 of 557 crossing wallets repaid or added collateral before the earlier of the first modeled crossing and first actual liquidation. They held $5.836M of opening debt (26.3%). In November, 193 of 635 held $25.865M (70.5%). The frozen fit assigns response by wallet hash. It removes much more June volume than these actions alone suggest. The measure counts each wallet’s entire opening debt once, regardless of action size. It includes activity before the warning zone. It cannot establish successful cures, motivation or delivery of warnings.
+
+Measured from Morpho’s public marketTransactions query on 2026-12-21. The audit covers the union of frozen-book crossers and observed liquidation wallets. Batched histories initially failed to match 32 June and 28 November opening balances. Individual re-queries resolved all discrepancies. Reconstructed collateral and debt shares valued at the saved opening conversion matched the 559 June and 642 November wallet states, including four November wallets without opening debt. A separate date-bounded query matched the in-window transactions. All 394 and 448 liquidation events reconciled by wallet, transaction hash and repayment. Both sources use Morpho, so this checks consistency within one provider. See `data/borrower_audit.json` and `spine/borrower_audit.py`.
+
+**Frozen-rule comparison.** Measured by `.venv/bin/python -m spine.response_scores`. Each cell shows absolute error in total liquidation repayments followed by the sum of absolute wallet errors, USD millions. The full queue attributes each partial fill to its original wallet and includes unmatched wallets. Its fitted liquidated wallet sets agree with the simpler crossing calculation for June and November.
+
+| Window | Frozen 70%, 120 min | 70%, 60 min | Response off |
+|---|---:|---:|---:|
+| Jun2026b | 8.93 / 10.92 | 8.93 / 10.92 | 6.80 / 6.81 |
+| Nov2025 | 0.21 / 13.60 | 0.21 / 13.60 | 25.25 / 25.26 |
+| Nov2025a | 6.35 / 118.89 | 6.35 / 118.89 | 203.60 / 213.09 |
+
+Keep the fit. Disabling response helps June and fails on the separate November sell-off. Halving the delay leaves both error measures unchanged to displayed precision. The two November windows may share market conditions. June overlaps a fitting sell-off and all three results were visible during diagnosis. Require a newly observed, separate sell-off before claiming an improvement.
+
 What the fit buys is time-dependence. Median time between entering the 80-86% zone and crossing 86%, for positions that ended up liquidated:
 
 | Crash | Warning time for the median liquidated position |

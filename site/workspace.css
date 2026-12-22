@@ -40,16 +40,21 @@
 .dashboard .red { color:var(--danger); }
 .dashboard .amber { color:var(--warn); }
 .dashboard .green { color:var(--ok); }
-.dashboard #selection-note { margin-bottom:8px; font-size:13px; }
-.dashboard .briefing-rows { margin:20px 0 12px; }
-.dashboard .briefing-rows > div { grid-template-columns:1fr 1.75fr; padding:16px 0; gap:24px; }
-.dashboard .briefing-rows dt { font-size:13px; }
-.dashboard .briefing-rows dd { font-size:14px; }
-.dashboard .briefing-rows strong { font-size:30px; font-weight:600; line-height:1.15; letter-spacing:-.03em; }
+.dashboard #selection-note { margin-bottom:12px; font-size:13px; }
+.dashboard #selection-note strong { color:var(--fg); }
+.dashboard .briefing-rows { display:grid; grid-template-columns:1fr 1fr 1.2fr; margin:0; border:1px solid var(--border); border-radius:10px; }
+.dashboard .briefing-rows > div { display:flex; flex-direction:column; min-width:0; border:0; border-inline-start:1px solid var(--border); padding:18px 20px; gap:6px; }
+.dashboard .briefing-rows > div:first-child { border-inline-start:0; }
+.dashboard .briefing-rows .brief-threshold { background:var(--band); }
+.dashboard .briefing-rows dt { font-size:13px; font-weight:600; color:var(--fg); }
+.dashboard .briefing-rows dd { display:flex; flex-direction:column; flex:1; gap:4px; font-size:14px; }
+.dashboard .briefing-rows strong { display:block; font-size:32px; font-weight:650; line-height:1.08; letter-spacing:-.04em; }
 .dashboard #brief-distance { color:var(--accent); }
-.dashboard .briefing-rows a { display:inline-block; margin:4px 0; font-size:13px; }
-.dashboard .brief-exposure { font-size:13px; margin-top:4px; }
-.dashboard .briefing-date { font-size:12px; color:var(--muted); }
+.dashboard .briefing-rows a { align-self:flex-start; margin-top:auto; padding:8px 0 2px; font-size:13px; font-weight:600; }
+.dashboard .brief-detail { display:block; font-size:13px; color:var(--fg); }
+.dashboard #brief-borrow { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.dashboard .briefing-date { display:flex; flex-wrap:wrap; column-gap:16px; row-gap:4px; list-style:none; padding:0; margin:10px 0 0; font-size:12px; color:var(--muted); }
+.dashboard .briefing-date time { font-variant-numeric:tabular-nums; color:var(--fg); }
 .dashboard #daily-changes { margin-top:24px; padding:20px 24px; border:1px solid var(--border); border-radius:12px; }
 .dashboard #daily-changes h3 { font-size:15px; margin:0 0 4px; }
 .dashboard #daily-changes > p { font-size:12px; }
@@ -80,16 +85,21 @@
 .dashboard .watchlist-table button { text-align:left; border:0; padding:0; background:transparent; font-weight:600; font-size:14px; min-height:40px; width:100%; color:var(--accent); }
 .dashboard .watchlist-table .selected-label { display:block; font-size:11px; font-weight:400; color:var(--muted); }
 .dashboard .shock-workspace { display:grid; grid-template-columns:1fr 1.6fr; gap:40px; border:1px solid var(--border); border-radius:12px; padding:28px; }
-.dashboard .shock-input label { display:block; font-size:14px; font-weight:500; }
+.dashboard .shock-input label { display:block; font-size:14px; font-weight:600; }
 .dashboard .shock-input output { display:block; font-size:40px; font-weight:600; letter-spacing:-.035em; margin:8px 0 12px; }
 .dashboard input[type="range"] { display:block; width:100%; min-height:44px; margin:0; cursor:pointer; }
 .dashboard .range-ends { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:-6px; }
 .dashboard .shock-presets { margin-top:20px; }
+.dashboard #shock-threshold { margin-top:12px; text-align:left; font-weight:600; }
+.dashboard #shock-threshold[aria-pressed="true"] { border-color:var(--accent); background:var(--band); }
+.dashboard #shock-threshold-note { margin:8px 0 0; font-size:13px; }
 .dashboard #shock-result h3 { margin:0 0 12px; font-size:16px; }
 .dashboard .shock-values { margin:0 0 16px; }
 .dashboard .shock-values > div { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--border); }
 .dashboard .shock-values dt { font-size:13px; color:var(--muted); }
 .dashboard .shock-values dd { margin:0; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+.dashboard .shock-values .shock-gap { border-bottom:0; border-radius:0 0 6px 6px; padding-inline:10px; background:var(--band); }
+.dashboard .shock-gap dt { color:var(--fg); font-weight:600; }
 .dashboard .shock-reading { font-size:14px; font-weight:500; }
 .dashboard #shock-assumptions { margin-top:16px; font-size:12px; }
 .dashboard #check-form { display:grid; grid-template-columns:minmax(0,480px) auto; justify-content:start; gap:8px 12px; margin:16px 0 12px; }
@@ -105,6 +115,10 @@
 .dashboard .model-note { border:1px solid var(--border); border-radius:10px; padding:16px 20px; background:var(--card); }
 .dashboard .model-note p { font-size:13px; }
 .dashboard .model-note details { margin-top:8px; }
+.dashboard .replay-controls { display:grid; grid-template-columns:1fr 1fr; gap:16px 32px; margin:16px 0 20px; }
+.dashboard .replay-controls h4 { font-size:13px; margin:0 0 6px; font-weight:600; }
+.dashboard .replay-controls p { font-size:13px; margin:6px 0 0; }
+.dashboard .replay-controls .buttons { align-items:center; }
 .dashboard h2 small { display:block; font-size:12px; margin:4px 0 12px; letter-spacing:0; }
 .dashboard .banner { background:var(--card); color:var(--danger); margin:12px 0 0; padding:12px 16px; border:1px solid var(--border); border-radius:8px; font-size:13px; max-width:72ch; }
 .dashboard footer { font-size:12px; padding-top:24px; }
@@ -148,13 +162,14 @@
   .dashboard section { padding:32px 0; }
   .dashboard #now { padding-top:20px; }
   .dashboard #selection-note { font-size:12px; }
-  .dashboard .briefing-rows { margin:12px 0 8px; }
-  .dashboard .briefing-rows > div { grid-template-columns:1fr; gap:3px; padding:10px 0; }
-  .dashboard .briefing-rows dt { font-size:12px; }
-  .dashboard .briefing-rows dd { font-size:13px; }
-  .dashboard .briefing-rows strong { font-size:26px; }
-  .dashboard .briefing-rows a { font-size:12px; margin:2px 0; }
-  .dashboard .brief-exposure { font-size:12px; }
+  .dashboard .briefing-rows { grid-template-columns:1fr; }
+  .dashboard .briefing-rows > div { flex-direction:row; align-items:baseline; gap:8px; padding:10px 12px; border-inline-start:0; border-top:1px solid var(--border); }
+  .dashboard .briefing-rows > div:first-child { border-top:0; }
+  .dashboard .briefing-rows dt { flex:0 0 32%; font-size:12px; }
+  .dashboard .briefing-rows dd { min-width:0; gap:2px; }
+  .dashboard .briefing-rows strong { font-size:24px; }
+  .dashboard .brief-detail { font-size:12px; }
+  .dashboard .briefing-rows a { font-size:12px; margin:0; padding:4px 0; min-height:24px; }
   .dashboard #daily-changes { padding:16px 12px; }
   .dashboard #daily-changes th, .dashboard #daily-changes td { font-size:12px; padding:6px 3px; }
   .dashboard .watch-controls { align-items:stretch; }
@@ -173,6 +188,7 @@
   .dashboard .shock-values dd { font-size:18px; }
   .dashboard .banner { font-size:12px; margin-top:8px; padding:8px 12px; }
   .dashboard .model-note { padding:12px; }
+  .dashboard .replay-controls { grid-template-columns:1fr; }
   .dashboard .tiles { gap:24px; }
 }
 @media (max-width:380px) {

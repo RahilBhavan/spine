@@ -217,3 +217,11 @@ h1 .muted { display: inline-block; font-size: 0.65em; font-weight: 400; }
   #daily-changes th, #daily-changes td { white-space: normal; padding: 6px 4px; font-size: 0.8125rem; }
   #daily-changes th:first-child { width: 32%; }
 }
+
+#replay-check > summary { padding: 12px 0; min-height: 44px; font-weight: 600; }
+#replay-breakdown { max-width: 68ch; padding-bottom: 12px; }
+#replay-breakdown h4 { margin: 20px 0 8px; }
+.loss-lines { margin: 12px 0; font-size: 14px; }
+.loss-lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.loss-lines dd { margin: 0; font-variant-numeric: tabular-nums; }
+.loss-lines > div:nth-child(4) { font-weight: 650; }

@@ -25,6 +25,8 @@ try {
     await page.goto(base+'?market=WETH&scenario=ABC#stress');
     await page.waitForFunction(()=>document.querySelector('#model-confidence')?.textContent.includes('hypothetical'));
     assert.equal(await page.locator('#selected-market').inputValue(),'WETH');
+    assert.equal(new URL(await page.locator('#share-market').getAttribute('href')).hash,'#stress');
+    assert.match(await page.locator('#brief-market-borrow').textContent(),/^\$/);
     assert.match(await page.locator('#brief-distance').textContent(),/%/);
     assert.match(await page.locator('#daily-changes').textContent(),/WETH/);
     assert.match(await page.locator('#market-title').textContent(),/^WETH/);
@@ -71,6 +73,17 @@ try {
     assert.equal(new URL(page.url()).searchParams.get('shock'), '30');
     await page.goBack();
     await page.waitForFunction(() => document.querySelector('#shock-label').textContent === '10%');
+    if (width === 390) {
+      await page.locator('#shock-threshold').click();
+      await page.waitForFunction(() => document.querySelector('#shock-result h3').textContent.includes('11%'));
+      assert.equal(new URL(page.url()).searchParams.get('shock'),'11');
+      assert.match(await page.locator('.shock-reading').textContent(),/is exceeded/);
+      const scenario = page.locator('#bt-scenario-buttons [data-k="ABC"]');
+      await scenario.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelector('#model-confidence').textContent.includes('hypothetical'));
+      assert.equal(await scenario.evaluate(el => el === document.activeElement), true);
+    }
     await page.locator('#theme-choice').selectOption('dark');
     await page.reload();
     await page.waitForFunction(() => document.querySelector('#brief-worst')?.textContent.includes('end-of-path'));

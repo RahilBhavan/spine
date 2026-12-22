@@ -1,0 +1,30 @@
+{
+  "Jun2026b": {
+    "early_wallets": 117,
+    "crossing_wallets": 557,
+    "early_debt": 5836441.037754385,
+    "crossing_debt": 22163430.680721004,
+    "wallets": 559,
+    "transactions": 51573,
+    "opening_mismatches": 0,
+    "events": 394,
+    "liquidated": 394,
+    "actions_before_liquidation": 14,
+    "unliquidated": 165,
+    "actions_without_liquidation": 108
+  },
+  "Nov2025": {
+    "early_wallets": 193,
+    "crossing_wallets": 635,
+    "early_debt": 25864851.41260934,
+    "crossing_debt": 36680062.55072354,
+    "wallets": 642,
+    "transactions": 21460,
+    "opening_mismatches": 0,
+    "events": 448,
+    "liquidated": 445,
+    "actions_before_liquidation": 29,
+    "unliquidated": 197,
+    "actions_without_liquidation": 171
+  }
+}

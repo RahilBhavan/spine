@@ -15,6 +15,20 @@ function shockSample(curve, drop) {
   return curve.find(row => Math.abs(row.drop * 100 - drop) < 1e-7) || null;
 }
 
+function shockThreshold(m) {
+  const fall = m.state.distance_to_capacity;
+  if (fall == null || !(m.state.capacity_ab_usd > 0)) return null;
+  const drop = Math.round(fall * 100);
+  const sample = shockSample(m.liquidatable_curve, drop);
+  return Math.abs(drop - fall * 100) < 1e-7 && sample?.borrow_usd > m.state.capacity_ab_usd ? drop : null;
+}
+
+function setShock(drop, push = false) {
+  shockDrop = drop;
+  syncViewUrl(push);
+  renderShock();
+}
+
 function readWorkspaceUrl(q) {
   marketFilter = q.get('filter') === 'attention' ? 'attention' : 'all';
   marketSort = q.get('sort') === 'distance' ? 'distance' : 'borrow';
@@ -46,7 +60,8 @@ function renderWatchlist() {
   el.innerHTML = '<div class="scroll-x" tabindex="0" role="region" aria-label="Market watchlist"><table class="watchlist-table"><thead><tr><th scope="col">Market</th><th scope="col">Borrowed <span class="muted">observed</span></th><th scope="col">Price fall to capacity <span class="muted">modeled</span></th><th scope="col" class="watch-extra">Stressed capacity</th><th scope="col">Status</th></tr></thead><tbody>' +
     rows.map(([key, m]) => {
       const s = m.state, d = s.distance_to_capacity;
-      return '<tr' + (key === market ? ' class="is-selected"' : '') + '><th scope="row"><button type="button" data-market="' + key + '"' + (key === market ? ' aria-current="true"' : '') + '>' + key + '<span class="selected-label">' + (key === market ? 'Selected' : 'Inspect') + '</span></button></th><td>' + usd(s.borrow_usd) + '</td><td>' + (d == null ? '>70%' : pct(d, 0)) + '</td><td class="watch-extra">' + usd(s.capacity_ab_usd) + '</td><td><span class="market-state ' + band(d)[1] + '">' + band(d)[3] + '</span></td></tr>';
+      const threshold = s.capacity_ab_usd > 0 ? d == null ? '>70%' : pct(d, 0) : 'Unavailable';
+      return '<tr' + (key === market ? ' class="is-selected"' : '') + '><th scope="row"><button type="button" data-market="' + key + '"' + (key === market ? ' aria-current="true"' : '') + '>' + key + '<span class="selected-label">' + (key === market ? 'Selected' : 'Inspect') + '</span></button></th><td>' + usd(s.borrow_usd) + '</td><td>' + threshold + '</td><td class="watch-extra">' + usd(s.capacity_ab_usd) + '</td><td><span class="market-state ' + band(d)[1] + '">' + band(d)[3] + '</span></td></tr>';
     }).join('') + '</tbody></table></div>';
   el.querySelectorAll('[data-market]').forEach(button => button.onclick = () => {
     const key = button.dataset.market;
@@ -75,16 +90,27 @@ function capacityExplanation(m) {
 
 function renderShock() {
   const m = DATA.markets[market], p = shockSample(m.liquidatable_curve, shockDrop);
+  const threshold = shockThreshold(m);
+  const jump = document.getElementById('shock-threshold');
+  jump.hidden = threshold == null;
+  jump.textContent = threshold == null ? '' : 'Inspect the ' + threshold + '% capacity threshold';
+  if (threshold != null) jump.onclick = () => setShock(threshold, true);
+  jump.setAttribute('aria-pressed', String(threshold === shockDrop));
+  const cap = m.state.capacity_ab_usd;
+  document.getElementById('shock-threshold-note').textContent = !(cap > 0)
+    ? 'The snapshot has no positive capacity estimate.'
+    : m.state.distance_to_capacity == null
+    ? 'No capacity crossing in the samples through a 70% price fall.'
+    : 'The threshold is the first saved fall at which debt exceeds modeled capacity.';
   document.getElementById('shock-drop').value = shockDrop;
   document.getElementById('shock-label').textContent = shockDrop + '%';
   document.getElementById('shock-drop').setAttribute('aria-valuetext', shockDrop + ' percent instantaneous price fall');
   document.querySelectorAll('[data-shock]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.shock) === shockDrop)));
   const el = document.getElementById('shock-result');
   if (!p) { el.innerHTML = '<p class="empty">No saved sample at this price fall for ' + market + '. Choose another point; no values have been interpolated.</p>'; return; }
-  const cap = m.state.capacity_ab_usd;
-  const gap = cap == null ? null : Math.max(0, p.borrow_usd - cap);
-  el.innerHTML = '<h3>' + market + ' at a ' + shockDrop + '% price fall</h3><dl class="shock-values"><div><dt>Debt crossing liquidation</dt><dd>' + usd(p.borrow_usd) + '</dd></div><div><dt>Stressed sell capacity</dt><dd>' + usd(cap) + '</dd></div><div><dt>Above modeled capacity</dt><dd>' + usd(gap) + '</dd></div></dl>' +
-    '<p class="shock-reading">' + (gap == null ? 'Capacity is unavailable for this book.' : gap > 0 ? usd(gap) + ' more debt is liquidatable than the modeled one-step capacity can absorb.' : 'Liquidatable debt is within the modeled one-step capacity at this sampled fall.') + '</p>' +
+  const gap = cap > 0 ? Math.max(0, p.borrow_usd - cap) : null;
+  el.innerHTML = '<h3>' + market + ' at a ' + shockDrop + '% price fall</h3><dl class="shock-values"><div><dt>Liquidatable debt</dt><dd>' + usd(p.borrow_usd) + '</dd></div><div><dt>Modeled sell capacity</dt><dd>' + (cap > 0 ? usd(cap) : 'Unavailable') + '</dd></div><div class="shock-gap"><dt>Debt above capacity</dt><dd>' + (gap == null ? 'Unavailable' : usd(gap)) + '</dd></div></dl>' +
+    '<p class="shock-reading">' + (gap == null ? 'Capacity is unavailable for this book.' : gap > 0 ? 'Modeled capacity is exceeded at this sampled fall.' : 'Modeled capacity covers liquidatable debt at this sampled fall.') + '</p>' +
     '<p class="capacity-method muted">' + capacityExplanation(m) + '</p>' +
     '<p class="muted">' + num(p.count) + ' positions cross the line; ' + usd(p.bad_borrow_usd) + ' of debt is already past the bad-debt LTV. These are separate measures, not amounts to add.</p>';
 }
@@ -101,8 +127,8 @@ function renderWorkspace() {
 function initWorkspace() {
   document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => setMarketFilter(b.dataset.filter));
   document.getElementById('market-sort').onchange = e => { marketSort = e.target.value; syncViewUrl(true); renderWatchlist(); };
-  document.getElementById('shock-drop').oninput = e => { shockDrop = Number(e.target.value); syncViewUrl(); renderShock(); };
-  document.querySelectorAll('[data-shock]').forEach(b => b.onclick = () => { shockDrop = Number(b.dataset.shock); syncViewUrl(true); renderShock(); });
+  document.getElementById('shock-drop').oninput = e => setShock(Number(e.target.value));
+  document.querySelectorAll('[data-shock]').forEach(b => b.onclick = () => setShock(Number(b.dataset.shock), true));
   const theme = document.getElementById('theme-choice');
   theme.value = document.documentElement.dataset.theme || 'system';
   theme.onchange = () => {
@@ -117,7 +143,7 @@ function initWorkspace() {
     try {
       await navigator.clipboard.writeText(document.getElementById('share-market').href);
       feedback.textContent = 'View link copied.';
-    } catch { feedback.textContent = 'Copy the link from “Link to view” or your address bar.'; }
+    } catch { feedback.textContent = 'Copy this view from the address bar.'; }
   };
   const nav = document.querySelector('nav.sections');
   const positions = new Map();
@@ -125,7 +151,7 @@ function initWorkspace() {
     entries.forEach(e => positions.set(e.target.id, e));
     const visible = [...positions.values()].filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
     if (!visible) return;
-    nav.querySelectorAll('a[href^="#"]').forEach(a => {
+    nav.querySelectorAll('li a[href^="#"]').forEach(a => {
       if (a.hash === '#' + visible.target.id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
