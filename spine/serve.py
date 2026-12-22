@@ -80,8 +80,10 @@ def snapshot(path):
 
 def etag_matches(header, etag):
     """If-None-Match: '*' alone, or any listed tag, compared weakly (a W/ prefix is ignored). Tags may contain commas."""
-    header = (header or '').strip()
-    return header == '*' or etag in re.findall(r'"[^"]*"', header)
+    header, tag = (header or '').strip(), r'(?:W/)?"[^"]*"'
+    if not re.fullmatch(rf'{tag}(\s*,\s*{tag})*', header):  # malformed: answer in full
+        return header == '*'
+    return etag in re.findall(r'"[^"]*"', header)
 
 
 def handler(path):
