@@ -26,14 +26,22 @@ function renderBriefing() {
   const s = DATA.markets[market].state, d = s.distance_to_capacity;
   const loss = BT && worstReplay(BT, market, METRICS['Loss by end of path']);
   const trough = BT && worstReplay(BT, market, METRICS['Exposure at trough']);
+  renderReplayCheck(loss);
   const lossText = loss ? usd(METRICS['Loss by end of path'](loss)) : 'Unavailable';
   const exposure = trough ? usd(METRICS['Exposure at trough'](trough)) : 'Unavailable';
+  const hasCapacity = s.capacity_ab_usd > 0;
+  const threshold = !hasCapacity ? 'No positive capacity estimate in this snapshot' : d == null
+    ? 'No crossing through a 70% fall' : 'Fall that first puts debt above capacity · ' + band(d)[3];
   el.innerHTML = '<dl class="briefing-rows">' +
-    '<div><dt>Observed book · all nine markets</dt><dd><strong id="brief-borrow">' + usd(DATA.totals.borrow_usd) + '</strong> borrowed <a href="#book">Explore positions →</a></dd></div>' +
-    '<div><dt>Modeled capacity threshold · ' + market + '</dt><dd><strong id="brief-distance">' + (d == null ? '>70%' : pct(d, 0)) + '</strong> price fall to exceed capacity · ' + band(d)[3] + ' <a href="#liquidations">Inspect capacity →</a></dd></div>' +
-    '<div><dt>Worst replay · ' + market + ' · AB</dt><dd id="brief-worst"><strong>' + lossText + '</strong> end-of-path loss' + (loss ? ' (' + loss.window + ')' : '') +
-    '<span class="brief-exposure">' + exposure + ' underwater at trough' + (trough ? ' (' + trough.window + ')' : '') + ' · separate measure</span> <a href="#stress">Review stress assumptions →</a></dd></div></dl>' +
-    '<p class="muted briefing-date">Book: ' + utc(Date.parse(DATA.generated_at)) + '. ' + (BT ? 'Replay book: ' + esc(BT.latest_book) + '; historical scenarios, not forecasts.' : 'Replay loading or unavailable.') + '</p>';
+    '<div><dt>Observed borrowing</dt><dd><strong id="brief-market-borrow">' + usd(s.borrow_usd) + '</strong><span class="brief-detail">In ' + market +
+    ' · <span id="brief-borrow">' + usd(DATA.totals.borrow_usd) + '</span> across all nine markets</span><a href="#book">View the loan book <span aria-hidden="true">→</span></a></dd></div>' +
+    '<div class="brief-threshold"><dt>Modeled capacity threshold</dt><dd><strong id="brief-distance">' + (!hasCapacity ? 'Unavailable' : d == null ? '>70%' : pct(d, 0)) + '</strong>' +
+    '<span class="brief-detail">' + threshold + '</span><a href="#explore">Inspect a price shock <span aria-hidden="true">→</span></a></dd></div>' +
+    '<div><dt>Worst historical replay (AB)</dt><dd id="brief-worst"><strong>' + lossText + '</strong><span class="brief-detail">Modeled end-of-path loss' + (loss ? ' · ' + PATH_LABELS[loss.window] : '') +
+    '</span><span class="brief-detail">Worst trough exposure ' + exposure + (trough ? ' · ' + PATH_LABELS[trough.window] : '') + '</span>' +
+    '<a href="#stress">Compare crash paths <span aria-hidden="true">→</span></a></dd></div></dl>' +
+    '<ul class="briefing-date"><li>Observed book <time datetime="' + esc(DATA.generated_at) + '">' + utc(Date.parse(DATA.generated_at)) + '</time></li>' +
+    '<li>' + (BT ? 'Modeled replays use the saved ' + esc(BT.latest_book) + ' book' : 'Saved replay data loading or unavailable') + '</li></ul>';
 }
 
 function renderDailyChanges() {
@@ -61,5 +69,48 @@ function renderConfidence(bt) {
     '<details><summary>Assumptions and validation limits</summary><p>Borrower response: ' + pct(c.resp_share, 0) + ' within ' + c.react_min + ' minutes. Depth retained: DEX ' + pct(bt.defaults.k_dex, 0) + ', CEX ' + pct(bt.defaults.k_cex, 0) + '. Exchange-liquidator daily capital: ' + usd(bt.cexCap) + '.</p>' +
     '<p>' + (held.length ? 'Across ' + held.length + ' held-out cbBTC events, simulated/observed liquidation volume ranges from ' + Math.min(...held).toFixed(2) + '× to ' + Math.max(...held).toFixed(2) + '×. This is a validation range, not a loss confidence interval. ' : 'Held-out validation is unavailable in this dataset. ') +
     'Historical crash depth is uncertain, and observed capital is a floor rather than a proven crash limit. Calibration on cbBTC does not establish the same accuracy for other assets.</p>' +
-    '<p>End-of-path loss and underwater exposure at the trough occur at different moments; do not add them. <a href="writeup.html">Read the methodology</a>.</p></details>';
+    '<p>End-of-path loss and trough exposure measure the shortfall at two points on the same path. <a href="writeup.html">Read the methodology</a>.</p></details>';
+}
+
+// Keep the selected stress path distinct from historical calibration books.
+function renderReplayCheck(loss) {
+  const panel = document.getElementById('replay-check');
+  panel.hidden = !loss;
+  if (!loss) return;
+  panel.querySelector('summary').textContent = market + ' · Inspect loss and repayments';
+  const money = value => Number.isFinite(value) ? '$' + Math.round(value).toLocaleString('en-US') : 'Unavailable';
+  const line = (label, value) => '<div><dt>' + label + '</dt><dd>' + money(value) + '</dd></div>';
+  let html = '<h3>' + PATH_LABELS[loss.window] + ' · Worst end-of-path loss</h3>' +
+    '<p>Scenario AB replays the ' + esc(loss.book) + ' ' + market + ' book. Liquidation repayments reduce debt. Loss adds the two shortfalls below.</p>' +
+    '<dl class="loss-lines">' + line('Liquidation repayments', loss.repaid_usd) +
+    line('Loss on liquidations', loss.realized_bad_debt_usd) +
+    line('Open shortfall at path end', loss.unrealized_bad_debt_usd) +
+    line('Total modeled loss', METRICS['Loss by end of path'](loss)) + '</dl>';
+  if (market === 'cbBTC') {
+    html += '<h3>How well did AB predict liquidation repayments?</h3>';
+    const fit = BT.calibrated;
+    const cases = [['Jun2026b', 'June 2026b'], ['Nov2025', 'November 2025']];
+    const valid = typeof REPLAY_AUDIT !== 'undefined' && cases.every(([key]) => {
+      const a = REPLAY_AUDIT[key];
+      const runs = BT.runs.filter(r => r.market === market && r.calib_window === key && r.scenario === 'AB');
+      return a && fit && runs.some(r => r.resp_share === fit.resp_share && r.react_min === fit.react_min &&
+        r.repaid_usd === a.fitted && r.realized_repaid_usd === a.observed) &&
+        runs.some(r => !r.resp_share && r.repaid_usd === a.off);
+    });
+    if (valid) {
+      html += '<p>Each sell-off uses its own opening book. The gaps below measure repayment error.</p>';
+      for (const [key, title] of cases) {
+        const a = REPLAY_AUDIT[key], gap = a.fitted - a.observed;
+        html += '<h4>' + title + ' · ' + money(Math.abs(gap)) + (gap < 0 ? ' below' : ' above') + ' observed</h4>' +
+          '<dl class="loss-lines">' + line('Observed', a.observed) + line('Fitted (' + (a.fitted / a.observed).toFixed(3) + '×)', a.fitted) +
+          line('Response off', a.off) + '</dl><p>Wallets the model expected to avoid liquidation accounted for ' + money(a.spared) +
+          ' in observed repayments. The model overpredicted the rest by ' + money(a.spared + gap) + '.</p>' +
+          '<p>Among wallets that would cross the liquidation threshold with response off, median modeled warning time was ' + (a.warning / 60).toFixed(1) + ' hours. Those that repaid or added collateral early held <strong>' +
+          (100 * a.earlyShare).toFixed(1) + '%</strong> of the group’s opening debt, whatever the size of the action.</p>';
+      }
+      html += '<p>We count actions before the first modeled crossing or actual liquidation, whichever came first. An action alone does not establish a cure or receipt of a warning.</p>';
+    } else html += '<p>Wallet comparison unavailable for this calibration.</p>';
+  } else html += '<p>The wallet comparison covers cbBTC only. It has not been run for ' + market + '.</p>';
+  document.getElementById('replay-breakdown').innerHTML = html +
+    '<p><a href="../data/backtest.json">Simulation runs</a> · <a href="../data/calibration.json">Observed events</a> · <a href="writeup.html">Methods and limits</a></p>';
 }

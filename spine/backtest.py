@@ -86,8 +86,9 @@ def events(debt, coll, p, L, tau, fb):
     return rep, full_ev, np.where(under, coll * p, rep * L), under
 
 
-def simulate(book, path, params):
+def simulate(book, path, params, *, repayments=None):
     """book: (coll_units, debt_usd, hash) arrays. path: market price per step; the oracle lags it by params['lag_bars'].
+    Optional repayments accumulates liquidation USD by original book index in a caller-provided zero array.
     Positions are sorted by their initial liquidation price, so at oracle price p everything that can be in the queue or
     the warning zone sits in the prefix [:kw]; debts only fall (repays, partial seizures), so the prefix is a superset and
     LTV is re-checked explicitly inside it. Calm steps cost one searchsorted, crash steps contiguous slice ops.
@@ -183,6 +184,8 @@ def simulate(book, path, params):
                 coll[:kw] -= np.where(part, sz / p, 0)
                 debt[:kw] *= ~close
                 coll[:kw] *= ~close
+                if repayments is not None:
+                    repayments[order[:kw][m]] += sz[m] / L
                 step_seized = q_total
             else:
                 if first_bind is None:
@@ -206,10 +209,14 @@ def simulate(book, path, params):
                     coll[fp] -= seize[:nf][~close] / p
                     inq[fp] = False  # served this step; re-queued next step if still over lltv
                     n_events, n_full = n_events + nf, n_full + int(close.sum())
+                    if repayments is not None:
+                        repayments[order[idx[:nf]]] += seize[:nf] / L
                     step_seized += float(cum[nf - 1]) if nf else 0.0
                     if nf < len(idx):  # capacity cuts the next event: seize what is left, then stop serving
                         left = avail / f - step_seized
                         i = int(idx[nf])
+                        if repayments is not None:
+                            repayments[order[i]] += left / L
                         debt[i] -= left / L
                         coll[i] -= left / p
                         n_events += left > 0

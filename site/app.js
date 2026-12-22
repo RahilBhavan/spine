@@ -144,10 +144,12 @@ function split(keys) {
 // alts, when given, go under a collapsed "Alts" disclosure that opens only if the current pick is one of them.
 function buttons(id, keys, current, onpick, alts) {
   const el = document.getElementById(id);
+  const focused = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
   const b = k => '<button data-k="' + k + '" class="' + (k === current ? 'active' : '') + '" aria-pressed="' + (k === current) + '">' + k + '</button>';
   el.innerHTML = keys.map(b).join('') + (alts && alts.length ?
     '<details class="alts"' + (alts.includes(current) ? ' open' : '') + '><summary>Alts</summary><div class="buttons">' + alts.map(b).join('') + '</div></details>' : '');
   el.querySelectorAll('button').forEach(x => x.onclick = () => onpick(x.dataset.k));
+  if (focused) [...el.querySelectorAll('button')].find(button => button.dataset.k === focused)?.focus({ preventScroll:true });
 }
 
 function renderButtons() {
@@ -665,8 +667,14 @@ function syncViewUrl(push = false) {
   url.searchParams.set('metric', btMetric);
   writeWorkspaceUrl(url);
   if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](null, '', url);
+  updateShareLink();
+}
+
+function updateShareLink() {
   const share = document.getElementById('share-market');
-  if (share) { url.hash = 'now'; share.href = url.href; }
+  const url = new URL(location.href);
+  if (!document.getElementById(url.hash.slice(1))) url.hash = 'now';
+  share.href = url.href;
 }
 
 function selectMarket(key) {
@@ -709,8 +717,11 @@ async function main() {
   readViewUrl();
   document.getElementById('selected-market').innerHTML = Object.keys(DATA.markets).map(k => '<option>' + k + '</option>').join('');
   document.getElementById('selected-market').onchange = e => selectMarket(e.target.value);
-  window.addEventListener('popstate', () => { readViewUrl(); renderAll(); renderBacktest(); });
-  window.addEventListener('hashchange', () => { if (Object.hasOwn(DATA.markets, location.hash.slice(1))) selectMarket(location.hash.slice(1)); });
+  window.addEventListener('popstate', () => { readViewUrl(); updateShareLink(); renderAll(); renderBacktest(); });
+  window.addEventListener('hashchange', () => {
+    if (Object.hasOwn(DATA.markets, location.hash.slice(1))) selectMarket(location.hash.slice(1));
+    updateShareLink();
+  });
   document.getElementById('now-evidence').open = false;
   if (!DATA.markets[market]) market = Object.keys(DATA.markets)[0];
   btMarket = market;

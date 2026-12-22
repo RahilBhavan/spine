@@ -25,7 +25,7 @@
 <header>
   <h1>Spine <span class="muted">Coinbase’s on-chain loan book</span></h1>
   <p class="header-description">Independent analysis of Coinbase’s Morpho loan markets on Base.</p>
-  <p class="snapshot-line muted">Snapshot <span id="data-age">loading</span></p>
+  <p class="snapshot-line muted">Observed book <span id="data-age">loading</span></p>
   <details id="glossary">
     <summary>What the words mean</summary>
     <dl>
@@ -47,10 +47,10 @@
     <li><a href="#now">Overview</a></li>
     <li><a href="#markets">Market watchlist</a></li>
     <li><a href="#explore">Price shock</a></li>
+    <li><a href="#stress">Crash replays</a></li>
     <li><a href="#check">Check a loan</a></li>
     <li><a href="#book">Book</a></li>
     <li><a href="#liquidations">Liquidations</a></li>
-    <li><a href="#stress">Stress test</a></li>
     <li><a href="#base">All Base markets</a></li>
     <li><a href="writeup.html">Writeup</a></li>
   </ul>
@@ -64,8 +64,12 @@
 <main>
 <section id="now">
   <h2>Risk overview</h2>
-<p id="selection-note" class="muted">One market, from current book to stress replay.</p>
+  <p id="selection-note" class="muted">Selected market <strong data-selected-market>cbBTC</strong> · <a href="#markets">Compare markets</a></p>
   <div id="risk-briefing" aria-live="polite"><p>Loading risk briefing…</p></div>
+  <details id="replay-check" hidden>
+    <summary></summary>
+    <div id="replay-breakdown"></div>
+  </details>
   <div id="daily-changes"><p class="muted">Loading daily comparison…</p></div>
   <details id="now-evidence">
   <summary>Full book figures and capacity breakdown</summary>
@@ -93,20 +97,28 @@
 </section>
 
 <section id="markets">
-  <div class="section-heading"><div><h2>Market watchlist</h2><p class="lede">Compare the nine markets. Select one to carry it through every view.</p></div></div>
+  <div class="section-heading"><div><h2>Market watchlist</h2><p class="lede">Select a market to update the overview, price shock and crash replays.</p></div></div>
   <div class="watch-controls controls">
     <div class="buttons" role="group" aria-label="Market filter"><button id="filter-all" type="button" data-filter="all">All markets</button><button id="filter-attention" type="button" data-filter="attention">Needs attention</button></div>
     <label for="market-sort">Sort by <select id="market-sort"><option value="borrow">Borrowed, largest first</option><option value="distance">Room to capacity, least first</option></select></label>
   </div>
   <p id="watchlist-count" class="muted" role="status"></p>
   <div id="market-watchlist"></div>
-  <p class="muted">Threshold is the modeled price fall at which liquidatable debt exceeds stressed capacity. “Needs attention” means a threshold of 20% or less; it is not a forecast.</p>
+  <p class="muted">At the threshold, liquidatable debt first exceeds modeled sell capacity. “Needs attention” means a threshold of 20% or less.</p>
 </section>
 
 <section id="explore">
   <div class="section-heading"><div><h2>Inspect a price shock · <span data-selected-market>cbBTC</span></h2><p class="lede">What crosses the liquidation line if the price falls all at once?</p></div></div>
   <div class="shock-workspace">
-    <div class="shock-input"><label for="shock-drop">Instantaneous price fall <output id="shock-label" for="shock-drop">20%</output></label><input id="shock-drop" type="range" min="0" max="70" step="1" value="20" aria-describedby="shock-assumptions"><div class="range-ends" aria-hidden="true"><span>0%</span><span>70%</span></div><div class="shock-presets buttons" role="group" aria-label="Price shock presets"><button type="button" data-shock="10">−10%</button><button type="button" data-shock="20">−20%</button><button type="button" data-shock="30">−30%</button></div></div>
+    <div class="shock-input">
+      <label for="shock-drop">Instantaneous price fall</label>
+      <output id="shock-label" for="shock-drop" aria-live="off">20%</output>
+      <input id="shock-drop" type="range" min="0" max="70" step="1" value="20" aria-describedby="shock-assumptions shock-threshold-note">
+      <div class="range-ends" aria-hidden="true"><span>0%</span><span>70%</span></div>
+      <div class="shock-presets buttons" role="group" aria-label="Price shock presets"><button type="button" data-shock="10">−10%</button><button type="button" data-shock="20">−20%</button><button type="button" data-shock="30">−30%</button></div>
+      <button id="shock-threshold" type="button" hidden></button>
+      <p id="shock-threshold-note" class="muted"></p>
+    </div>
     <div id="shock-result" aria-live="polite"></div>
   </div>
   <p id="shock-assumptions" class="muted">A static inspection of the saved loan book, at the selected price fall. No borrower top-ups, repayments, elapsed time or liquidator execution. Liquidatable debt is not realized loss. The historical <a href="#stress">stress test</a> models a path over time.</p>
@@ -191,7 +203,7 @@
 
   <div class="fig">
     <h3>March 2020 and May 2021, at the selected market’s LLTV</h3>
-    <p class="muted">The saved replay book at the selected market’s current LLTV, liquidators selling on-chain and on exchanges (scenario AB): three separate measures: the loss by the end of the path, the supply left unserved (underwater) at the lowest print, and the loss if the low had held for a day.</p>
+    <p class="muted">The saved book runs at the selected market’s current LLTV with on-chain and exchange liquidators (scenario AB). The trough column combines losses already incurred and the shortfall on positions still open at the lowest print. The last column holds that low for a day.</p>
     <div class="scroll-x replay-wide" tabindex="0" role="region" aria-label="Paths that cost money table"><table id="bt-summary"></table></div>
     <div id="bt-summary-mobile" class="replay-cases"></div>
   </div>
@@ -204,8 +216,10 @@
 
   <div class="fig">
     <h3>Bad debt by LLTV and crash path</h3>
-    <div class="controls"><div id="bt-scenario-buttons" class="buttons"></div><span class="explain">A: on-chain bots only. AB: plus exchange-hedged liquidators (what we observe). ABC: plus a Coinbase backstop (hypothetical).</span></div>
-    <div class="controls"><div id="bt-metric-buttons" class="buttons"></div><span class="explain">Loss: realized by the end of the path. Exposure: supply left unserved, underwater at the lowest print. Two separate measures; switch between them.</span></div>
+    <div class="replay-controls">
+      <div><h4 id="scenario-label">Liquidators in the model</h4><div id="bt-scenario-buttons" class="buttons" role="group" aria-labelledby="scenario-label"></div><p class="muted">A uses on-chain bots. AB adds exchange-hedged liquidators. ABC adds a hypothetical Coinbase backstop.</p></div>
+      <div><h4 id="metric-label">Measure</h4><div id="bt-metric-buttons" class="buttons" role="group" aria-labelledby="metric-label"></div><p class="muted">Compare the shortfall at the lowest print with the loss measured at the end of the path.</p></div>
+    </div>
     <div id="chart-heat" class="chart" role="figure" aria-label="Bad debt by LLTV and crash path"></div>
     <p id="bt-note" class="muted"></p>
   </div>
@@ -242,6 +256,7 @@
   <a href="writeup.html">Writeup: what haircut should Coinbase take?</a> · <a href="../PLAN.md">Plan</a>
 </footer>
 <script src="charts.js" defer></script>
+<script src="replay-data.js" defer></script>
 <script src="briefing.js" defer></script>
 <script src="workspace.js" defer></script>
 <script src="app.js" defer></script>
