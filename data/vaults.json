@@ -1,0 +1,986 @@
+{
+ "generated_at": "2027-01-02T21:50:00.268035+00:00",
+ "markets": {
+  "cbBTC": {
+   "supply_usd": 1108068130.8524907,
+   "vaults": [
+    {
+     "address": "0xbeef0e0834849aCC03f0089F01f4F1Eeb06873C9",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v2",
+     "supplied_usd": 255550457.24372825,
+     "vault_total_usd": 269454923.464803,
+     "share": 0.23062702565691592
+    },
+    {
+     "address": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
+     "name": "Gauntlet USDC Prime",
+     "kind": "v1",
+     "supplied_usd": 244274706.09779614,
+     "vault_total_usd": 262450488.89981425,
+     "share": 0.22045098067197705
+    },
+    {
+     "address": "0x050cE30b927Da55177A4914EC73480238BAD56f0",
+     "name": "Gauntlet USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 214973497.6263587,
+     "vault_total_usd": 232248822.076629,
+     "share": 0.19400747268217985
+    },
+    {
+     "address": "0xbeef0786756810478b88982DE00F3CD7fdB8e7c7",
+     "name": "Grove x Steakhouse USDC",
+     "kind": "v2",
+     "supplied_usd": 106861922.88173816,
+     "vault_total_usd": 128732058.140306,
+     "share": 0.09643984869371172
+    },
+    {
+     "address": "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183",
+     "name": "Steakhouse USDC",
+     "kind": "v1",
+     "supplied_usd": 75834139.77220723,
+     "vault_total_usd": 90577007.32412714,
+     "share": 0.06843815615729724
+    },
+    {
+     "address": "0x8c1e205C408b90A0dDDbD53594049a379557c651",
+     "name": "Osero x Gauntlet USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 39878516.9728455,
+     "vault_total_usd": 40213659.326958,
+     "share": 0.03598922833577482
+    },
+    {
+     "address": "0xbeeff2490FEffa212faC2f6553682C219E6a8845",
+     "name": "Steakhouse High Yield USDC Edition",
+     "kind": "v2",
+     "supplied_usd": 22940780.290604547,
+     "vault_total_usd": 405758063.628605,
+     "share": 0.020703402301585093
+    },
+    {
+     "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+     "name": "Spark USDC Vault",
+     "kind": "v1",
+     "supplied_usd": 14334924.55132471,
+     "vault_total_usd": 14334924.55132471,
+     "share": 0.012936862050437418
+    },
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 6058167.194601625,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.005467323737522153
+    },
+    {
+     "address": "0xb88A0269C0b7E665F15DE46F634e02cE81E361c9",
+     "name": "SoSoValue x Unified Labs USDC",
+     "kind": "v2",
+     "supplied_usd": 3525911.0821654596,
+     "vault_total_usd": 3525911.171433,
+     "share": 0.0031820345554499476
+    },
+    {
+     "address": "0xBEEFE94c8aD530842bfE7d8B397938fFc1cb83b2",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v1",
+     "supplied_usd": 3478613.748322363,
+     "vault_total_usd": 4488453.954036395,
+     "share": 0.0031393500557101092
+    },
+    {
+     "address": "0x39E18c066187c83e860801Befe45aE8ecd021575",
+     "name": "Bitso USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 2471812.497694524,
+     "vault_total_usd": 2531116.955553,
+     "share": 0.002230740537400745
+    },
+    {
+     "address": "0x1e9e47583f15D45a10Df48c0b1846E0492c795D7",
+     "name": "Galaxy USDC Quality",
+     "kind": "v2",
+     "supplied_usd": 2051784.7391915203,
+     "vault_total_usd": 2051784.850219,
+     "share": 0.0018516774213269563
+    },
+    {
+     "address": "0xc1256Ae5FF1cf2719D4937adb3bbCCab2E00A2Ca",
+     "name": "Moonwell Flagship USDC",
+     "kind": "v1",
+     "supplied_usd": 1652493.5940438907,
+     "vault_total_usd": 1884633.0439676445,
+     "share": 0.0014913285095317624
+    },
+    {
+     "address": "0x618495ccC4e751178C4914b1E939C0fe0FB07b9b",
+     "name": "Re7 USDC",
+     "kind": "v2",
+     "supplied_usd": 1257688.8863779681,
+     "vault_total_usd": 1257688.905836,
+     "share": 0.0011350284800722198
+    },
+    {
+     "address": "0x1401d1271C47648AC70cBcdfA3776D4A87CE006B",
+     "name": "Pangolins USDC",
+     "kind": "v1",
+     "supplied_usd": 1179064.760685158,
+     "vault_total_usd": 1179064.8104379296,
+     "share": 0.0010640724409049164
+    },
+    {
+     "address": "0xc0c5689e6f4D256E861F65465b691aeEcC0dEb12",
+     "name": "Gauntlet USDC Core",
+     "kind": "v1",
+     "supplied_usd": 1101638.4599175502,
+     "vault_total_usd": 1163680.2414453982,
+     "share": 0.0009941974046938848
+    },
+    {
+     "address": "0xb038cF3e233b78225F6D350AC8319bEC8457db4A",
+     "name": "Birch Hill Groma Ecosystem USDC",
+     "kind": "v2",
+     "supplied_usd": 1091024.466920921,
+     "vault_total_usd": 1817492.734108,
+     "share": 0.0009846185776334376
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 850803.2245281464,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.0007678257327675169
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 769175.8667172358,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.0006941593619568062
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 452671.7201283928,
+     "vault_total_usd": 2032600.374361,
+     "share": 0.00040852336379364185
+    },
+    {
+     "address": "0x5e03f8965e2957291B3c6990C6Cb9023c36d3d30",
+     "name": "Bitwise Liquid Prime USDC",
+     "kind": "v2",
+     "supplied_usd": 399128.53307050886,
+     "vault_total_usd": 596280.592355,
+     "share": 0.00036020215901655785
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 380671.8010254407,
+     "vault_total_usd": 1681258.0182463129,
+     "share": 0.0003435454828328754
+    },
+    {
+     "address": "0x7d2dcd67245eC2b2f214c962e14DeB32a6Ca27Fe",
+     "name": "Wintermute USDC Select",
+     "kind": "v2",
+     "supplied_usd": 326454.96383652,
+     "vault_total_usd": 502299.987766,
+     "share": 0.00029461632795572083
+    },
+    {
+     "address": "0x392B3CCf36C8adB8094F45573346B457414cD752",
+     "name": "KPK USDC Yield",
+     "kind": "v2",
+     "supplied_usd": 5118.0798712368605,
+     "vault_total_usd": 5686626.117052,
+     "share": 4.618921642750679e-06
+    },
+    {
+     "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+     "name": "Steakhouse High Yield USDC v1.1",
+     "kind": "v1",
+     "supplied_usd": 2079.331566729868,
+     "vault_total_usd": 749463.3769380648,
+     "share": 1.8765376503790766e-06
+    },
+    {
+     "address": "0x236919F11ff9eA9550A4287696C2FC9e18E6e890",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v1",
+     "supplied_usd": 97.04322006571087,
+     "vault_total_usd": 39665.12473457059,
+     "share": 8.757874842140872e-08
+    },
+    {
+     "address": "0xE74c499fA461AF1844fCa84204490877787cED56",
+     "name": "Yield Clearstar USDC",
+     "kind": "v1",
+     "supplied_usd": 67.99131656526959,
+     "vault_total_usd": 187939.65041388452,
+     "share": 6.13602310834087e-08
+    },
+    {
+     "address": "0xAE4181CFB5aaA08bbE77d269c6B595672b9F9Edc",
+     "name": "RockawayX Midas USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 0.027674787619474516,
+     "vault_total_usd": 616690.026475,
+     "share": 2.497570938908148e-11
+    },
+    {
+     "address": "0x116e1A65717A534B73EcB7d4F6543c65DBCd0E46",
+     "name": "Clearstar Base RWA",
+     "kind": "v2",
+     "supplied_usd": 0.0003793839618029012,
+     "vault_total_usd": 1901940.516061,
+     "share": 3.423832445312029e-13
+    },
+    {
+     "address": "0xBeEF00fc6e87dE086A0e29169A2f6e25cF5C11a9",
+     "name": "Farcaster x Steakhouse Prime",
+     "kind": "v2",
+     "supplied_usd": 0.00037110938930390693,
+     "vault_total_usd": 88230.612837,
+     "share": 3.349156779903005e-13
+    },
+    {
+     "address": "0xBeEfF0be997Cca5B1c13A7433c2004637975739e",
+     "name": "Ethena x Steakhouse USDC",
+     "kind": "v2",
+     "supplied_usd": 3.252425686076131e-05,
+     "vault_total_usd": 46982.356118,
+     "share": 2.935221757144014e-14
+    },
+    {
+     "address": "0x1D3b1Cd0a0f242d598834b3F2d126dC6bd774657",
+     "name": "Clearstar USDC Reactor",
+     "kind": "v1",
+     "supplied_usd": 1.9995487373000004e-05,
+     "vault_total_usd": 170999.45724415017,
+     "share": 1.8045359140160907e-14
+    },
+    {
+     "address": "0xe7D0DBE3493830e2Ab62619211A2BfF0Fc60dB42",
+     "name": "Yearn OG USDC V2",
+     "kind": "v2",
+     "supplied_usd": 7.220219633305267e-07,
+     "vault_total_usd": 343853.361056,
+     "share": 6.516043041279783e-16
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 106364717.40220714,
+     "vault_total_usd": null,
+     "share": 0.09599113487757796
+    }
+   ]
+  },
+  "WETH": {
+   "supply_usd": 79261310.41638817,
+   "vaults": [
+    {
+     "address": "0xbeef0786756810478b88982DE00F3CD7fdB8e7c7",
+     "name": "Grove x Steakhouse USDC",
+     "kind": "v2",
+     "supplied_usd": 21870126.627154116,
+     "vault_total_usd": 128732058.140306,
+     "share": 0.2759243635042428
+    },
+    {
+     "address": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
+     "name": "Gauntlet USDC Prime",
+     "kind": "v1",
+     "supplied_usd": 17684998.146810677,
+     "vault_total_usd": 262450506.36375096,
+     "share": 0.2231227070799741
+    },
+    {
+     "address": "0x050cE30b927Da55177A4914EC73480238BAD56f0",
+     "name": "Gauntlet USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 16895742.109592527,
+     "vault_total_usd": 232248822.076629,
+     "share": 0.21316506150142
+    },
+    {
+     "address": "0xbeef0e0834849aCC03f0089F01f4F1Eeb06873C9",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v2",
+     "supplied_usd": 8732719.259444064,
+     "vault_total_usd": 269454923.464803,
+     "share": 0.11017631696432911
+    },
+    {
+     "address": "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183",
+     "name": "Steakhouse USDC",
+     "kind": "v1",
+     "supplied_usd": 5175051.107492545,
+     "vault_total_usd": 90577007.32412714,
+     "share": 0.06529101121727789
+    },
+    {
+     "address": "0x8c1e205C408b90A0dDDbD53594049a379557c651",
+     "name": "Osero x Gauntlet USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 335141.5392486316,
+     "vault_total_usd": 40213659.326958,
+     "share": 0.004228311864742238
+    },
+    {
+     "address": "0xBEEFE94c8aD530842bfE7d8B397938fFc1cb83b2",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v1",
+     "supplied_usd": 299564.2593636378,
+     "vault_total_usd": 4488453.954036395,
+     "share": 0.0037794512579961016
+    },
+    {
+     "address": "0x5e03f8965e2957291B3c6990C6Cb9023c36d3d30",
+     "name": "Bitwise Liquid Prime USDC",
+     "kind": "v2",
+     "supplied_usd": 197152.0040986215,
+     "vault_total_usd": 596280.592355,
+     "share": 0.0024873674566180033
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 174352.21413045216,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.002199713999358795
+    },
+    {
+     "address": "0xBeEF00fc6e87dE086A0e29169A2f6e25cF5C11a9",
+     "name": "Farcaster x Steakhouse Prime",
+     "kind": "v2",
+     "supplied_usd": 79291.07341993292,
+     "vault_total_usd": 88230.612837,
+     "share": 0.0010003755048129837
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 54960.5539823621,
+     "vault_total_usd": 1681258.0182463129,
+     "share": 0.0006934096054384484
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 29423.40123973009,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.00037122022188579
+    },
+    {
+     "address": "0x7d2dcd67245eC2b2f214c962e14DeB32a6Ca27Fe",
+     "name": "Wintermute USDC Select",
+     "kind": "v2",
+     "supplied_usd": 25112.04541659008,
+     "vault_total_usd": 502299.987766,
+     "share": 0.00031682601870531126
+    },
+    {
+     "address": "0x39E18c066187c83e860801Befe45aE8ecd021575",
+     "name": "Bitso USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 6502.584053868768,
+     "vault_total_usd": 2531116.955553,
+     "share": 8.203982522757138e-05
+    },
+    {
+     "address": "0xc0c5689e6f4D256E861F65465b691aeEcC0dEb12",
+     "name": "Gauntlet USDC Core",
+     "kind": "v1",
+     "supplied_usd": 5130.740268884231,
+     "vault_total_usd": 1163680.2414453982,
+     "share": 6.473196370247485e-05
+    },
+    {
+     "address": "0x1e9e47583f15D45a10Df48c0b1846E0492c795D7",
+     "name": "Galaxy USDC Quality",
+     "kind": "v2",
+     "supplied_usd": 0.09082257348728516,
+     "vault_total_usd": 2051784.850219,
+     "share": 1.145862628439544e-09
+    },
+    {
+     "address": "0xAE4181CFB5aaA08bbE77d269c6B595672b9F9Edc",
+     "name": "RockawayX Midas USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 0.014294509662316457,
+     "vault_total_usd": 616690.026475,
+     "share": 1.8034662292639698e-10
+    },
+    {
+     "address": "0x116e1A65717A534B73EcB7d4F6543c65DBCd0E46",
+     "name": "Clearstar Base RWA",
+     "kind": "v2",
+     "supplied_usd": 0.007066060519992663,
+     "vault_total_usd": 1901940.516061,
+     "share": 8.91489237671205e-11
+    },
+    {
+     "address": "0xe7D0DBE3493830e2Ab62619211A2BfF0Fc60dB42",
+     "name": "Yearn OG USDC V2",
+     "kind": "v2",
+     "supplied_usd": 5.865673675350488e-07,
+     "vault_total_usd": 343853.361056,
+     "share": 7.400424803142915e-15
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 7696042.638487801,
+     "vault_total_usd": null,
+     "share": 0.09709709059890281
+    }
+   ]
+  },
+  "cbETH": {
+   "supply_usd": 16313977.470401512,
+   "vaults": [
+    {
+     "address": "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183",
+     "name": "Steakhouse USDC",
+     "kind": "v1",
+     "supplied_usd": 9385164.659519974,
+     "vault_total_usd": 90577007.32412714,
+     "share": 0.5752836594599631
+    },
+    {
+     "address": "0xbeef0e0834849aCC03f0089F01f4F1Eeb06873C9",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v2",
+     "supplied_usd": 4954633.983789264,
+     "vault_total_usd": 269454923.464803,
+     "share": 0.30370484406874215
+    },
+    {
+     "address": "0xbeeff2490FEffa212faC2f6553682C219E6a8845",
+     "name": "Steakhouse High Yield USDC Edition",
+     "kind": "v2",
+     "supplied_usd": 572302.0290141815,
+     "vault_total_usd": 405758063.628605,
+     "share": 0.035080471948211914
+    },
+    {
+     "address": "0xBEEFE94c8aD530842bfE7d8B397938fFc1cb83b2",
+     "name": "Steakhouse Prime USDC",
+     "kind": "v1",
+     "supplied_usd": 564219.3530090734,
+     "vault_total_usd": 4488453.954036395,
+     "share": 0.034585027105298996
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 106045.89785448156,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.006500309200921779
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 32520.585321856346,
+     "vault_total_usd": 2032600.374361,
+     "share": 0.001993418550495029
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 13874.334998568973,
+     "vault_total_usd": 1681258.0182463129,
+     "share": 0.0008504569179245963
+    },
+    {
+     "address": "0xBeEF00fc6e87dE086A0e29169A2f6e25cF5C11a9",
+     "name": "Farcaster x Steakhouse Prime",
+     "kind": "v2",
+     "supplied_usd": 7694.333671055655,
+     "vault_total_usd": 88230.612837,
+     "share": 0.00047164057232612356
+    },
+    {
+     "address": "0xc0c5689e6f4D256E861F65465b691aeEcC0dEb12",
+     "name": "Gauntlet USDC Core",
+     "kind": "v1",
+     "supplied_usd": 0.28119353960339305,
+     "vault_total_usd": 1163680.2414453982,
+     "share": 1.723635698979989e-08
+    },
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 0.0002698009479150243,
+     "vault_total_usd": 43910416.68742,
+     "share": 1.6538023814518857e-11
+    },
+    {
+     "address": "0x39E18c066187c83e860801Befe45aE8ecd021575",
+     "name": "Bitso USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 0.00020227767446288764,
+     "vault_total_usd": 2531116.955553,
+     "share": 1.2399040934675832e-11
+    },
+    {
+     "address": "0x050cE30b927Da55177A4914EC73480238BAD56f0",
+     "name": "Gauntlet USDC Prime",
+     "kind": "v2",
+     "supplied_usd": 1.7810378701698696e-06,
+     "vault_total_usd": 232248822.076629,
+     "share": 1.0917251010069193e-13
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 1.542903173552235e-06,
+     "vault_total_usd": 3050924.42757,
+     "share": 9.45755366127928e-14
+    },
+    {
+     "address": "0xBeEfF0be997Cca5B1c13A7433c2004637975739e",
+     "name": "Ethena x Steakhouse USDC",
+     "kind": "v2",
+     "supplied_usd": 1.2461789572441646e-07,
+     "vault_total_usd": 46982.356118,
+     "share": 7.638719371196325e-15
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 677522.0115539897,
+     "vault_total_usd": null,
+     "share": 0.04153015491061082
+    }
+   ]
+  },
+  "cbXRP": {
+   "supply_usd": 45410684.7963917,
+   "vaults": [
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 24566367.856788434,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.5409821051353195
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 1934288.1078247512,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.04259544018103969
+    },
+    {
+     "address": "0x392B3CCf36C8adB8094F45573346B457414cD752",
+     "name": "KPK USDC Yield",
+     "kind": "v2",
+     "supplied_usd": 1563125.046474647,
+     "vault_total_usd": 5686626.117052,
+     "share": 0.03442196596424927
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 838704.8231128252,
+     "vault_total_usd": 1681258.1112603215,
+     "share": 0.01846932779968709
+    },
+    {
+     "address": "0xe7D0DBE3493830e2Ab62619211A2BfF0Fc60dB42",
+     "name": "Yearn OG USDC V2",
+     "kind": "v2",
+     "supplied_usd": 231671.18865071272,
+     "vault_total_usd": 343853.361056,
+     "share": 0.005101688945882647
+    },
+    {
+     "address": "0xE74c499fA461AF1844fCa84204490877787cED56",
+     "name": "Yield Clearstar USDC",
+     "kind": "v1",
+     "supplied_usd": 136160.0971590542,
+     "vault_total_usd": 187939.66351792717,
+     "share": 0.00299841541191366
+    },
+    {
+     "address": "0x7d2dcd67245eC2b2f214c962e14DeB32a6Ca27Fe",
+     "name": "Wintermute USDC Select",
+     "kind": "v2",
+     "supplied_usd": 75377.82740799438,
+     "vault_total_usd": 502299.987766,
+     "share": 0.0016599139111415436
+    },
+    {
+     "address": "0x236919F11ff9eA9550A4287696C2FC9e18E6e890",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v1",
+     "supplied_usd": 31513.342368327663,
+     "vault_total_usd": 39665.12675611436,
+     "share": 0.0006939631610847606
+    },
+    {
+     "address": "0xBeEfF0be997Cca5B1c13A7433c2004637975739e",
+     "name": "Ethena x Steakhouse USDC",
+     "kind": "v2",
+     "supplied_usd": 9.571499157348477e-07,
+     "vault_total_usd": 46982.356118,
+     "share": 2.1077636684547467e-14
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 9.362078002795546e-07,
+     "vault_total_usd": 2032600.374361,
+     "share": 2.061646514421084e-14
+    },
+    {
+     "address": "0xbeeff2490FEffa212faC2f6553682C219E6a8845",
+     "name": "Steakhouse High Yield USDC Edition",
+     "kind": "v2",
+     "supplied_usd": 8.397055524146779e-07,
+     "vault_total_usd": 405758063.628605,
+     "share": 1.849136510888733e-14
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 5.35120992509592e-07,
+     "vault_total_usd": 12583509.465313,
+     "share": 1.1784032654625642e-14
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 16033476.506601688,
+     "vault_total_usd": null,
+     "share": 0.35307717948960976
+    }
+   ]
+  },
+  "SOL": {
+   "supply_usd": 6446268.958441013,
+   "vaults": [
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 5868301.153771297,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.9103407244724252
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 2767.4605796005603,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.0004293119938746478
+    },
+    {
+     "address": "0x236919F11ff9eA9550A4287696C2FC9e18E6e890",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v1",
+     "supplied_usd": 0.0010017739173873,
+     "vault_total_usd": 39665.12675611436,
+     "share": 1.5540367984111735e-10
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 3.5934646895737095e-07,
+     "vault_total_usd": 12583509.465313,
+     "share": 5.574487680766527e-14
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 575200.3430879815,
+     "vault_total_usd": null,
+     "share": 0.08922996337824071
+    }
+   ]
+  },
+  "cbDOGE": {
+   "supply_usd": 1991695.0756391997,
+   "vaults": [
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 758565.1428263184,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.3808640951642009
+    },
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 636352.7177860327,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.31950308336320327
+    },
+    {
+     "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+     "name": "Steakhouse High Yield USDC v1.1",
+     "kind": "v1",
+     "supplied_usd": 90103.36532388939,
+     "vault_total_usd": 749463.4171279947,
+     "share": 0.045239538133101165
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 74310.41522715554,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.037310136544524475
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 50472.19964336235,
+     "vault_total_usd": 1681258.1112603215,
+     "share": 0.025341328730837064
+    },
+    {
+     "address": "0xe7D0DBE3493830e2Ab62619211A2BfF0Fc60dB42",
+     "name": "Yearn OG USDC V2",
+     "kind": "v2",
+     "supplied_usd": 16624.1655580526,
+     "vault_total_usd": 343853.361056,
+     "share": 0.008346742310801448
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 3.3825828964214547e-07,
+     "vault_total_usd": 2032600.374361,
+     "share": 1.6983437564286158e-13
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 365267.0692740504,
+     "vault_total_usd": null,
+     "share": 0.18339507575316183
+    }
+   ]
+  },
+  "cbADA": {
+   "supply_usd": 1945328.4265258699,
+   "vaults": [
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 978652.5797639753,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.5030783318741375
+    },
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 521000.6617410865,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.2678214406559272
+    },
+    {
+     "address": "0xE74c499fA461AF1844fCa84204490877787cED56",
+     "name": "Yield Clearstar USDC",
+     "kind": "v1",
+     "supplied_usd": 38516.68011516041,
+     "vault_total_usd": 187939.66351792717,
+     "share": 0.019799577073958
+    },
+    {
+     "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+     "name": "Steakhouse High Yield USDC v1.1",
+     "kind": "v1",
+     "supplied_usd": 24668.031278680042,
+     "vault_total_usd": 749463.4171279947,
+     "share": 0.012680651216686467
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 1741.6783424526643,
+     "vault_total_usd": 2032600.374361,
+     "share": 0.0008953132636647371
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 1.4911692794380669e-06,
+     "vault_total_usd": 3050924.42757,
+     "share": 7.665385747234063e-13
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 380748.79528302373,
+     "vault_total_usd": null,
+     "share": 0.1957246859148595
+    }
+   ]
+  },
+  "cbLTC": {
+   "supply_usd": 586293.141727306,
+   "vaults": [
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 231959.61798780703,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.39563761108379986
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 122489.42107808347,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.20892180440182465
+    },
+    {
+     "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+     "name": "Yearn OG USDC",
+     "kind": "v1",
+     "supplied_usd": 32395.382337544303,
+     "vault_total_usd": 1681258.1112603215,
+     "share": 0.05525458176451243
+    },
+    {
+     "address": "0x0548A36028FFdc7D5aaA7A182f0d1FE0264F5A5C",
+     "name": "\u041a3 cbMaxxxing USDC",
+     "kind": "v2",
+     "supplied_usd": 2941.1458692180936,
+     "vault_total_usd": 2032600.374361,
+     "share": 0.005016510785974819
+    },
+    {
+     "address": "0xe7D0DBE3493830e2Ab62619211A2BfF0Fc60dB42",
+     "name": "Yearn OG USDC V2",
+     "kind": "v2",
+     "supplied_usd": 2634.441584294399,
+     "vault_total_usd": 343853.361056,
+     "share": 0.004493386322979911
+    },
+    {
+     "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+     "name": "Steakhouse High Yield USDC v1.1",
+     "kind": "v1",
+     "supplied_usd": 615.6703021280314,
+     "vault_total_usd": 749463.4171279947,
+     "share": 0.0010501066076164152
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 193257.46256823064,
+     "vault_total_usd": null,
+     "share": 0.3296259990332919
+    }
+   ]
+  },
+  "JitoSOL": {
+   "supply_usd": 4509715.646275406,
+   "vaults": [
+    {
+     "address": "0x91C056B6d4311a743614FBc03ac32d4E6A2d3a3c",
+     "name": "Clearstar cbAssets Vault",
+     "kind": "v2",
+     "supplied_usd": 2052214.790675944,
+     "vault_total_usd": 43910416.68742,
+     "share": 0.4550652306361882
+    },
+    {
+     "address": "0xbeeff7aE5E00Aae3Db302e4B0d8C883810a58100",
+     "name": "Steakhouse High Yield USDC",
+     "kind": "v2",
+     "supplied_usd": 939594.3421914058,
+     "vault_total_usd": 12583509.465313,
+     "share": 0.20834891063861666
+    },
+    {
+     "address": "0xbeeff2490FEffa212faC2f6553682C219E6a8845",
+     "name": "Steakhouse High Yield USDC Edition",
+     "kind": "v2",
+     "supplied_usd": 938556.1403235557,
+     "vault_total_usd": 405758063.628605,
+     "share": 0.20811869615298548
+    },
+    {
+     "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+     "name": "Steakhouse High Yield USDC v1.1",
+     "kind": "v1",
+     "supplied_usd": 170950.1912496117,
+     "vault_total_usd": 749463.4171279947,
+     "share": 0.03790708875199265
+    },
+    {
+     "address": "0x1deEfABEe758AAbdC29a542B24ca3b75aFD56765",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v2",
+     "supplied_usd": 152615.78490721437,
+     "vault_total_usd": 3050924.42757,
+     "share": 0.03384155385345868
+    },
+    {
+     "address": "0x236919F11ff9eA9550A4287696C2FC9e18E6e890",
+     "name": "Gauntlet USDC Frontier",
+     "kind": "v1",
+     "supplied_usd": 8054.738579305149,
+     "vault_total_usd": 39665.12675611436,
+     "share": 0.0017860856894508623
+    },
+    {
+     "address": null,
+     "name": "other suppliers",
+     "kind": "direct",
+     "supplied_usd": 247729.6583483694,
+     "vault_total_usd": null,
+     "share": 0.05493243427730758
+    }
+   ]
+  }
+ }
+}
